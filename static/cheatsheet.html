@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL 速查表 | SQLite Viewer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+    <style>
+        .cheatsheet-main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 32px;
+            max-width: 960px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .cheatsheet-main h2 {
+            font-size: 20px;
+            margin: 28px 0 12px;
+            color: #24292f;
+            border-bottom: 1px solid #d1d5da;
+            padding-bottom: 6px;
+        }
+        .cheatsheet-main h3 {
+            font-size: 15px;
+            margin: 18px 0 8px;
+            color: #57606a;
+        }
+        .cheatsheet-main p {
+            font-size: 13px;
+            color: #57606a;
+            margin-bottom: 6px;
+        }
+        .code-block {
+            position: relative;
+            margin-bottom: 12px;
+        }
+        .code-block pre {
+            background: #f6f8fa;
+            border: 1px solid #d1d5da;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .copy-btn {
+            position: absolute;
+            right: 10px;
+            top: 8px;
+            padding: 4px 10px;
+            font-size: 12px;
+            background: #fff;
+            border: 1px solid #d1d5da;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .copy-btn:hover { background: #f3f4f6; }
+        .back-link {
+            color: #fff;
+            font-size: 13px;
+            text-decoration: none;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>SQLite Viewer</h1>
+            <div class="header-actions">
+                <a href="/" class="back-link">← 返回首页</a>
+            </div>
+        </header>
+        <main class="cheatsheet-main">
+            <h2>SQL 语句速查表</h2>
+
+            <h3>1. 查询数据（SELECT）</h3>
+            <p>查询表中所有数据</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">SELECT * FROM users;</code></pre>
+            </div>
+            <p>查询指定字段，并限制返回条数</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">SELECT name, email FROM users LIMIT 10;</code></pre>
+            </div>
+            <p>带条件的查询</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">SELECT * FROM users WHERE age &gt; 25 AND name = 'Alice';</code></pre>
+            </div>
+            <p>模糊查询</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">SELECT * FROM users WHERE name LIKE 'A%';</code></pre>
+            </div>
+
+            <h3>2. 插入数据（INSERT）</h3>
+            <p>插入单行数据</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">INSERT INTO users (name, email, age) VALUES ('Alice', 'alice@example.com', 28);</code></pre>
+            </div>
+            <p>插入多行数据</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">INSERT INTO users (name, email, age) VALUES
+    ('Bob', 'bob@example.com', 34),
+    ('Carol', 'carol@example.com', 22);</code></pre>
+            </div>
+
+            <h3>3. 更新数据（UPDATE）</h3>
+            <p>更新指定行的数据（<strong>切记加 WHERE，否则会更新所有行</strong>）</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">UPDATE users SET phone = '13800138000' WHERE id = 1;</code></pre>
+            </div>
+            <p>同时更新多个字段</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">UPDATE users SET email = 'new@example.com', age = 30 WHERE id = 1;</code></pre>
+            </div>
+
+            <h3>4. 删除数据（DELETE）</h3>
+            <p>删除指定行（<strong>切记加 WHERE，否则会删除所有数据</strong>）</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">DELETE FROM users WHERE id = 1;</code></pre>
+            </div>
+
+            <h3>5. 表结构操作</h3>
+            <p>创建新表</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">CREATE TABLE users (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    email TEXT,
+    age INTEGER DEFAULT 0
+);</code></pre>
+            </div>
+            <p>给现有表添加字段</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">ALTER TABLE users ADD COLUMN phone TEXT;</code></pre>
+            </div>
+            <p>重命名表</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">ALTER TABLE users RENAME TO customers;</code></pre>
+            </div>
+            <p>删除表</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">DROP TABLE IF EXISTS users;</code></pre>
+            </div>
+
+            <h3>6. 排序与分页</h3>
+            <p>按字段升序 / 降序排列</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">SELECT * FROM users ORDER BY age DESC;</code></pre>
+            </div>
+            <p>分页查询（LIMIT + OFFSET）</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">SELECT * FROM users LIMIT 10 OFFSET 20;</code></pre>
+            </div>
+
+            <h3>7. 聚合与分组</h3>
+            <p>常用聚合函数</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">SELECT COUNT(*), AVG(age), MAX(age), MIN(age), SUM(age) FROM users;</code></pre>
+            </div>
+            <p>分组统计</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">SELECT age, COUNT(*) FROM users GROUP BY age HAVING COUNT(*) &gt; 1;</code></pre>
+            </div>
+
+            <h3>8. 多表连接（JOIN）</h3>
+            <p>内连接（只返回匹配的记录）</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">SELECT users.name, orders.amount
+FROM users
+JOIN orders ON users.id = orders.user_id;</code></pre>
+            </div>
+            <p>左连接（返回左表所有记录，右表不匹配则为 NULL）</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">SELECT users.name, orders.amount
+FROM users
+LEFT JOIN orders ON users.id = orders.user_id;</code></pre>
+            </div>
+
+            <h3>9. 索引</h3>
+            <p>创建索引与删除索引</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">CREATE INDEX idx_users_email ON users(email);</code></pre>
+            </div>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">DROP INDEX IF EXISTS idx_users_email;</code></pre>
+            </div>
+
+            <h3>10. 事务控制</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">BEGIN;
+UPDATE users SET age = age + 1 WHERE id = 1;
+COMMIT;   -- 或 ROLLBACK; 回滚</code></pre>
+            </div>
+
+            <h3>11. 实用函数</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copy(this)">复制</button>
+                <pre><code class="language-sql">-- 当前日期时间
+SELECT datetime('now');
+
+-- 字符串长度
+SELECT LENGTH(name) FROM users;
+
+-- 四舍五入
+SELECT ROUND(amount, 2) FROM orders;
+
+-- 替换字符串
+SELECT REPLACE(phone, '-', '') FROM users;
+
+-- 条件判断
+SELECT CASE WHEN age &gt;= 18 THEN '成年' ELSE '未成年' END FROM users;</code></pre>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <script>
+        function copy(btn) {
+            const pre = btn.nextElementSibling;
+            navigator.clipboard.writeText(pre.textContent).then(() => {
+                const old = btn.textContent;
+                btn.textContent = '已复制';
+                setTimeout(() => btn.textContent = old, 1500);
+            });
+        }
+    </script>
+</body>
+</html>

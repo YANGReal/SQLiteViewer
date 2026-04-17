@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLite Viewer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+</head>
+<body>
+    <div id="error-banner" style="display:none;background:#cf222e;color:#fff;padding:10px 20px;font-size:13px;text-align:center;"></div>
+    <div id="success-toast" style="display:none;background:#1a7f37;color:#fff;padding:10px 20px;font-size:13px;text-align:center;"></div>
+    <div class="app">
+        <header class="header">
+            <h1>SQLite Viewer</h1>
+            <div class="header-actions">
+                <span id="current-db-label" class="db-label">未选择数据库</span>
+                <select id="db-select">
+                    <option value="">-- 选择数据库 --</option>
+                </select>
+                <button id="btn-refresh-db">刷新</button>
+                <button id="btn-import-db">导入数据库</button>
+                <input type="file" id="import-file-input" accept=".db,.sqlite,.sqlite3" style="display:none;">
+                <a href="/cheatsheet" style="text-decoration:none;" target="_blank"><button>SQL 速查</button></a>
+                <button id="btn-new-table" class="primary">+ 新建表</button>
+            </div>
+        </header>
+        <div class="main">
+            <aside class="sidebar">
+                <h2>数据表</h2>
+                <ul id="table-list"></ul>
+            </aside>
+            <section class="content">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="query">查询</button>
+                    <button class="tab-btn" data-tab="structure">表结构</button>
+                </div>
+                <div class="tab-content active" id="tab-query">
+                    <div class="editor-bar">
+                        <textarea id="sql-input" placeholder="在此输入 SQL 语句...">SELECT * FROM </textarea>
+                        <div class="editor-actions">
+                            <button id="btn-run-query" class="primary">运行查询</button>
+                            <button id="btn-run-execute">执行更新</button>
+                        </div>
+                    </div>
+                    <div id="query-result" class="result-area"></div>
+                </div>
+                <div class="tab-content" id="tab-structure">
+                    <div id="structure-result" class="result-area">
+                        <p class="empty">请在左侧选择一个表查看结构</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- 新建表弹窗 -->
+    <div class="modal" id="modal-new-table">
+        <div class="modal-body">
+            <h3>新建表</h3>
+            <input type="text" id="new-table-name" placeholder="表名">
+            <div id="new-table-columns" class="columns-container"></div>
+            <button id="btn-add-column-row" class="secondary" style="width:100%;margin-top:4px;">+ 添加字段</button>
+            <div class="modal-actions">
+                <button id="btn-cancel-new-table">取消</button>
+                <button id="btn-confirm-new-table" class="primary">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加列弹窗 -->
+    <div class="modal" id="modal-add-column">
+        <div class="modal-body">
+            <h3>添加列</h3>
+            <div class="column-row">
+                <input type="text" id="add-col-name" class="name" placeholder="字段名">
+                <select id="add-col-type" class="type">
+                    <option value="TEXT">TEXT</option>
+                    <option value="INTEGER">INTEGER</option>
+                    <option value="REAL">REAL</option>
+                    <option value="BLOB">BLOB</option>
+                    <option value="NUMERIC">NUMERIC</option>
+                    <option value="DATETIME">DATETIME</option>
+                </select>
+                <input type="text" id="add-col-default" class="default" placeholder="默认值">
+                <label><input type="checkbox" id="add-col-notnull"> NOT NULL</label>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-cancel-add-column">取消</button>
+                <button id="btn-confirm-add-column" class="primary">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加数据行弹窗 -->
+    <div class="modal" id="modal-insert-row">
+        <div class="modal-body">
+            <h3>添加数据</h3>
+            <div id="insert-row-fields" class="columns-container" style="max-height:320px;"></div>
+            <div class="modal-actions">
+                <button id="btn-cancel-insert-row">取消</button>
+                <button id="btn-confirm-insert-row" class="primary">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
